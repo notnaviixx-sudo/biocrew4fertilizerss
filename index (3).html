@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioBreakers | Premium Tech Shop</title>
+    <style>
+        :root {
+            --navy: #0a192f;
+            --lavender: #b794f4;
+            --cocoa: #2c1e1a;
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --text-light: #f4f7f0;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(145deg, var(--navy) 0%, var(--cocoa) 100%);
+            background-attachment: fixed;
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: rgba(10, 25, 47, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .brand-logo { 
+            font-size: 1.6rem; font-weight: 900; color: var(--lavender); 
+            letter-spacing: 2px; text-shadow: 0 0 10px rgba(183, 148, 244, 0.3);
+            cursor: pointer;
+        }
+
+        .nav-links { display: flex; gap: 12px; align-items: center; }
+
+        .nav-btn {
+            text-decoration: none; color: white; border: 1px solid var(--lavender);
+            padding: 8px 18px; border-radius: 12px; font-size: 0.75rem;
+            font-weight: bold; transition: 0.3s; background: var(--glass);
+            cursor: pointer; display: inline-flex; align-items: center;
+        }
+
+        .nav-btn:hover { background: var(--lavender); color: var(--navy); transform: translateY(-2px); }
+
+        .shop-container { max-width: 1100px; margin: 50px auto; padding: 0 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+
+        .item-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px; padding: 35px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            transition: all 0.4s ease;
+        }
+
+        .item-card:hover { transform: translateY(-10px); border-color: var(--lavender); }
+
+        .badge { 
+            background: var(--lavender); color: var(--navy); 
+            font-size: 0.65rem; font-weight: 800; padding: 6px 14px; 
+            border-radius: 50px; margin-bottom: 20px; align-self: flex-start; text-transform: uppercase;
+        }
+
+        .desc-list {
+            list-style: none; padding: 0; margin: 15px 0;
+            font-size: 0.85rem; opacity: 0.8; line-height: 1.5;
+        }
+        .desc-list li { margin-bottom: 8px; position: relative; padding-left: 15px; }
+        .desc-list li::before { content: "▹"; position: absolute; left: 0; color: var(--lavender); }
+
+        .price-section { margin: 20px 0; padding: 15px; background: rgba(255,255,255,0.03); border-radius: 15px; }
+        .kg-label { font-size: 0.8rem; opacity: 0.6; display: block; margin-bottom: 8px; }
+        .kg-input { 
+            background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); 
+            color: white; padding: 10px; border-radius: 10px; width: 80px; font-weight: bold;
+        }
+        .live-price { font-size: 1.6rem; font-weight: bold; margin-top: 10px; display: block; }
+
+        .add-btn { 
+            background: var(--lavender); color: var(--navy); border: none; 
+            padding: 16px; font-weight: 900; border-radius: 14px; cursor: pointer; 
+            transition: 0.3s; width: 100%;
+        }
+
+        #cart-sidebar {
+            position: fixed; right: -400px; top: 0; width: 350px; height: 100%;
+            background: rgba(10, 25, 47, 0.95); border-left: 1px solid var(--lavender);
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); z-index: 2000; padding: 40px;
+            backdrop-filter: blur(25px); overflow-y: auto;
+        }
+        #cart-sidebar.active { right: 0; }
+        .cart-item { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 0.9rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; }
+
+        #team-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 25, 47, 0.98); backdrop-filter: blur(25px);
+            display: none; flex-direction: column; justify-content: center; align-items: center; z-index: 3000;
+        }
+
+        .reviews { padding: 80px 8%; text-align: center; background: rgba(0,0,0,0.2); }
+        .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .review-card { background: var(--glass); border: 1px solid var(--glass-border); padding: 25px; border-radius: 20px; text-align: left; }
+
+        .review-input-area { max-width: 600px; margin: 50px auto; }
+        .review-input-area input, .review-input-area textarea, .review-input-area select {
+            background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border);
+            color: white; padding: 18px; border-radius: 15px; margin-bottom: 15px;
+            width: 100%; box-sizing: border-box; font-family: inherit;
+        }
+
+        #alert-box {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            background: var(--lavender); color: var(--navy);
+            padding: 15px 30px; border-radius: 50px; display: none; z-index: 4000; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand-logo" onclick="location.reload()">BIOCREW</div>
+    <div class="nav-links">
+        <button class="nav-btn" onclick="toggleTeam()">Team</button>
+        <a href="https://notnaviixx-sudo.github.io/biocrew/" class="nav-btn" target="_blank">Info</a>
+        <a href="https://revalornutricycle.lovable.app" class="nav-btn" target="_blank">App</a>
+        <button class="nav-btn" onclick="toggleCart()" style="border-color: #fff;">🛒 (<span id="cart-count">0</span>)</button>
+    </div>
+</header>
+
+<div id="cart-sidebar">
+    <h2 style="color: var(--lavender)">Batch Overview</h2>
+    <div id="cart-items" style="margin: 30px 0;"></div>
+    <div style="border-top: 1px solid var(--glass-border); padding-top: 20px;">
+        <h3>Total: <span id="cart-total">0.00</span> SAR</h3>
+        <button class="add-btn" onclick="finalizeOrder()">Finalize Order</button>
+        <p onclick="toggleCart()" style="text-align:center; cursor:pointer; margin-top:25px; color: var(--lavender); font-size: 0.8rem;">DISMISS</p>
+    </div>
+</div>
+
+<div id="team-overlay">
+    <h1 style="color: var(--lavender); font-size: 3rem; margin-bottom: 10px;">BioBreakers</h1>
+    <p style="font-size: 1.1rem; opacity: 0.7; margin-bottom: 40px;">Amjad Qurtoba American Diploma</p>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; max-width: 800px;">
+        <span style="background: var(--glass); border: 1px solid var(--lavender); padding: 12px 25px; border-radius: 50px;">Nadine Fatani</span>
+        <span style="background: var(--glass); border: 1px solid var(--lavender); padding: 12px 25px; border-radius: 50px;">Joudi Selim</span>
+        <span style="background: var(--glass); border: 1px solid var(--lavender); padding: 12px 25px; border-radius: 50px;">Merna Mahmoud</span>
+        <span style="background: var(--glass); border: 1px solid var(--lavender); padding: 12px 25px; border-radius: 50px;">Malika Saleh</span>
+        <span style="background: var(--glass); border: 1px solid var(--lavender); padding: 12px 25px; border-radius: 50px;">Lugain Mohamed</span>
+        <span style="background: var(--glass); border: 1px solid var(--lavender); padding: 12px 25px; border-radius: 50px;">Jana Ahmed</span>
+    </div>
+    <button class="nav-btn" onclick="toggleTeam()" style="margin-top: 50px; padding: 15px 50px;">Back to Catalog</button>
+</div>
+
+<div class="shop-container">
+    <h1 style="color: var(--lavender); font-size: 2.8rem; text-align: center; margin-bottom: 10px;">The Innovation Catalog</h1>
+    <p style="text-align: center; opacity: 0.6; margin-bottom: 60px;">Eco-friendly agricultural solutions. Flexible weights available (4 SAR/kg).</p>
+    
+    <div class="grid">
+        <div class="item-card" id="card-boost">
+            <span class="badge">Rapid Growth</span>
+            <h2>BioCrew Boost</h2>
+            <ul class="desc-list">
+                <li>Concentrated liquid extract for immediate foliar absorption.</li>
+                <li>Rich in bioactive nitrogen to speed up leaf development.</li>
+                <li>Ideal for decorative plants and indoor vertical gardens.</li>
+            </ul>
+            <div class="price-section">
+                <span class="kg-label">Amount (kg):</span>
+                <input type="number" class="kg-input" value="25" min="1" oninput="updateLivePrice('boost')">
+                <span class="live-price"><span id="price-boost">100.00</span> SAR</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('BioCrew Boost', 'boost')">Add to Batch</button>
+        </div>
+
+        <div class="item-card" id="card-bloom">
+            <span class="badge">Soil Health</span>
+            <h2>BioCrew Bloom</h2>
+            <ul class="desc-list">
+                <li>Granular phosphorus-rich mix for strong root systems.</li>
+                <li>Increases water retention in sandy or dry soil types.</li>
+                <li>Specially formulated for flowering plants and vegetable patches.</li>
+            </ul>
+            <div class="price-section">
+                <span class="kg-label">Amount (kg):</span>
+                <input type="number" class="kg-input" value="25" min="1" oninput="updateLivePrice('bloom')">
+                <span class="live-price"><span id="price-bloom">100.00</span> SAR</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('BioCrew Bloom', 'bloom')">Add to Batch</button>
+        </div>
+
+        <div class="item-card" id="card-earth">
+            <span class="badge">Long-Term Power</span>
+            <h2>BioCrew Earth</h2>
+            <ul class="desc-list">
+                <li>Organic solid matter that builds long-term soil fertility.</li>
+                <li>Packed with beneficial microbes to fight soil-borne diseases.</li>
+                <li>A sustainable alternative to chemical fertilizers for large-scale farms.</li>
+            </ul>
+            <div class="price-section">
+                <span class="kg-label">Amount (kg):</span>
+                <input type="number" class="kg-input" value="25" min="1" oninput="updateLivePrice('earth')">
+                <span class="live-price"><span id="price-earth">100.00</span> SAR</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('BioCrew Earth', 'earth')">Add to Batch</button>
+        </div>
+    </div>
+</div>
+
+<section class="reviews">
+    <h2 style="color: var(--lavender); font-size: 2rem;">Field Reports</h2>
+    <div class="review-grid" id="review-list" style="margin-top: 40px; margin-bottom: 40px;"></div>
+    
+    <div class="review-input-area">
+        <h3>Submit Report</h3>
+        <input type="text" id="revName" placeholder="Researcher Name">
+        <select id="revRating">
+            <option value="5">★★★★★ (5 Stars)</option>
+            <option value="4">★★★★ (4 Stars)</option>
+            <option value="3">★★★ (3 Stars)</option>
+        </select>
+        <textarea id="revText" rows="3" placeholder="Describe your results..."></textarea>
+        <button class="nav-btn" style="width: 100%; border-color: var(--lavender); padding: 15px;" onclick="addReview()">Post Report</button>
+    </div>
+</section>
+
+<div id="alert-box">ADDED TO BATCH 🌿</div>
+
+<script>
+    const RATE = 4; // 4 SAR per KG
+    let cart = [];
+    let reviews = JSON.parse(localStorage.getItem('bb_final_reviews')) || [
+        { name: "Khalid A.", text: "Boost worked wonders on my palm trees within two weeks.", rating: 5 },
+        { name: "Fatima S.", text: "Very happy with the Earth mix, it's very clean and effective.", rating: 4 }
+    ];
+
+    window.onload = renderReviews;
+
+    function updateLivePrice(id) {
+        const kg = document.querySelector(`#card-${id} .kg-input`).value;
+        const total = kg * RATE;
+        document.getElementById(`price-${id}`).innerText = total.toFixed(2);
+    }
+
+    function addToCart(name, id) {
+        const kg = parseFloat(document.querySelector(`#card-${id} .kg-input`).value);
+        if(kg <= 0 || isNaN(kg)) return;
+        const price = kg * RATE;
+        cart.push({ name, kg, price });
+        updateUI();
+        showBox(`ADDED ${kg}KG TO BATCH 🌿`);
+    }
+
+    function updateUI() {
+        const items = document.getElementById('cart-items');
+        let sum = 0; items.innerHTML = '';
+        cart.forEach((item) => {
+            sum += item.price;
+            items.innerHTML += `<div class="cart-item">
+                <span>${item.name} (${item.kg}kg)</span>
+                <span>${item.price.toFixed(2)} SAR</span>
+            </div>`;
+        });
+        document.getElementById('cart-total').innerText = sum.toFixed(2);
+        document.getElementById('cart-count').innerText = cart.length;
+    }
+
+    function addReview() {
+        const name = document.getElementById('revName').value;
+        const text = document.getElementById('revText').value;
+        const rating = document.getElementById('revRating').value;
+        if(name && text) {
+            reviews.unshift({ name, text, rating: parseInt(rating) });
+            localStorage.setItem('bb_final_reviews', JSON.stringify(reviews));
+            renderReviews();
+            document.getElementById('revName').value = '';
+            document.getElementById('revText').value = '';
+        }
+    }
+
+    function renderReviews() {
+        document.getElementById('review-list').innerHTML = reviews.map(r => {
+            const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+            return `<div class="review-card">
+                <div style="color:var(--lavender); margin-bottom:10px;">${stars}</div>
+                <p style="font-style: italic; opacity: 0.9;">"${r.text}"</p>
+                <small style="color: var(--lavender); font-weight: bold;">— ${r.name}</small>
+            </div>`;
+        }).join('');
+    }
+
+    function finalizeOrder() {
+        if(cart.length === 0) return alert("Batch is empty!");
+        alert("Order Successful! The BioBreakers lab has received your request.");
+        cart = []; updateUI(); toggleCart();
+    }
+
+    function toggleTeam() { 
+        const t = document.getElementById('team-overlay');
+        t.style.display = (t.style.display === 'flex') ? 'none' : 'flex';
+    }
+    function toggleCart() { document.getElementById('cart-sidebar').classList.toggle('active'); }
+    function showBox(msg) {
+        const b = document.getElementById('alert-box');
+        b.innerText = msg; b.style.display = 'block';
+        setTimeout(() => b.style.display = 'none', 1500);
+    }
+</script>
+</body>
+</html>
